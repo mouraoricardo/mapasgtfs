@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freguesias de Autocarro</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: curioso e cartográfico, como uma planta camarária brincalhona
+   IDEA: um atlas das 24 freguesias em que cada limite é traçada por um percurso da Carris
+   PICTURE: a silhueta da freguesia escolhida em grande, com a carreira gémea a amarelo por cima
+   COLOUR and TYPE: mar azul-claro, terra branca, contorno castanho, percurso amarelo Carris com traço escuro; Overpass
+   LAYOUT: prancha grande, depois grelha das 12 terras; a escolhida abre com o mini-mapa de Lisboa */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#1d2f36);--coast:light-dark(#a8551b,#d08a55);--ink:light-dark(#13242e,#e6eef0);--mut:light-dark(#46606b,#97adb4);--panel:light-dark(#fbfbf2,#13252d);--y:#ffd400;--yk:#13242e;--rule:light-dark(#9fcbd9,#24404b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}
+.lead{max-width:60ch;margin:.7em 0 0;font-size:17px}
+.badge{display:inline-block;background:var(--y);color:var(--yk);font-weight:800;border-radius:4px;padding:.05em .45em;white-space:nowrap}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.rte{fill:none;stroke:var(--y);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rtk{fill:none;stroke:var(--yk);stroke-width:5.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85}
+.det{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.plate{background:var(--sea);border:1px solid var(--rule);border-radius:6px;position:relative}
+.plate svg{display:block;width:100%;aspect-ratio:1}
+.plate .tag{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mut)}
+.side{display:grid;gap:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.facts div{background:var(--panel);padding:10px 14px}.facts b{display:block;font-size:22px;white-space:nowrap}.facts span{font-size:13px;color:var(--mut)}
+.mini{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:10px}
+.mini svg{display:block;width:100%;aspect-ratio:1.25}
+.mini p{margin:4px 2px 0;font-size:13px;color:var(--mut)}
+.bg{fill:none;stroke:var(--mut);stroke-width:.7;opacity:.35;vector-effect:non-scaling-stroke}
+.hi{fill:none;stroke:var(--y);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.hik{fill:none;stroke:var(--yk);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}.card:focus-visible{outline:3px solid var(--yk);outline-offset:2px}
+.card[aria-pressed=true]{border:2px solid var(--coast)}
+.card svg{display:block;width:100%;aspect-ratio:1.2;background:var(--sea)}
+.card div{padding:8px 12px 12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3{font-size:17px}.card small{color:var(--mut);font-size:13px;white-space:nowrap}
+.grp{font-size:14px;color:var(--mut);margin:26px 0 0}
+.how{max-width:70ch}.how p{margin:.5em 0}.how b{font-weight:800}
+.foot{color:var(--mut);font-size:14px}
+@media(max-width:760px){.det{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.draw .rte,.draw .rtk{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:d 2.2s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair .plate svg{aspect-ratio:1}
+.pair h3{font-size:16px;margin:0 0 6px}.pair p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.fr{fill:var(--y);fill-opacity:.18;stroke:var(--coast);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.hi2{fill:none;stroke:var(--coast);stroke-width:2.6;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+@media(max-width:480px){.pair{grid-template-columns:1fr}}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 8px;font-weight:600;font-size:15px;color:inherit;text-decoration:none;opacity:.85}.home:hover{opacity:1;text-decoration:underline}.home:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.card div{flex-wrap:wrap}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<a class="home" href="../">← Mapas de autocarro</a>
+
+<h1>Lisboa, freguesia a freguesia, de autocarro</h1>
+<p class="lead">Para cada uma das 24 freguesias procurámos duas carreiras: a <b>gémea</b>, cujo percurso tem a forma mais parecida com o limite da freguesia, venha de onde vier; e a <b>da casa</b>, a mais parecida entre as que fazem pelo menos 40% do percurso dentro da própria freguesia.</p>
+</div></header>
+<main>
+<section class="band" id="detalhe"><div class="wrap" id="det"><p>A carregar…</p></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>As 24 freguesias</h2>
+<div class="grid" id="grid"></div>
+</div></section>
+<section class="band"><div class="wrap how">
+<h2>Como foi feito</h2>
+<p><b>Limites.</b> CAOP da Direção-Geral do Território (cópia em GeoJSON no GitHub, nmota/caop_GeoJSON), convertida de PT-TM06 para coordenadas geográficas. Os limites das freguesias ribeirinhas entram pelo Tejo dentro, tal como na CAOP.</p>
+<p><b>Percursos.</b> GTFS da Carris (plano de inverno de 2025): 396 candidatos, cada percurso (ida, volta ou circulação) e cada carreira com todos os percursos juntos.</p>
+<p><b>Ajuste.</b> Formas centradas e postas à mesma escala; 12 rotações iniciais afinadas com ICP (rotação, escala e translação, sem espelhar). A nota é a distância média nos dois sentidos entre percurso e limite, em percentagem do raio da freguesia. A gémea de cada freguesia é única (nenhuma carreira repete); a da casa pode repetir-se.</p>
+<p class="foot">Dados: Carris (GTFS), DGT (CAOP).</p>
+</div></section>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const pct=v=>Math.round(v*100)+'%';const num=v=>String(v).replace('.',',');
+let M=[],BG=[];
+const pl=a=>a.map(([x,y])=>`${(x*100).toFixed(1)} ${(-y*100).toFixed(1)}`).join('L');
+function plate(O,R,cls){
+  const all=O.concat(R.X.flat());let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const[x,y]of all){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,-y);y1=Math.max(y1,-y)}
+  const s=Math.max(x1-x0,y1-y0)*100*1.12,cx=(x0+x1)*50,cy=(y0+y1)*50,L=R.X.reduce((a,p)=>a+p.length*8,0);
+  return`<svg viewBox="${(cx-s/2).toFixed(0)} ${(cy-s/2).toFixed(0)} ${s.toFixed(0)} ${s.toFixed(0)}" class="${cls||''}" style="--L:${L}" role="img" aria-label="Limite da freguesia com o percurso ${esc(R.line)}"><path class="land" d="M${pl(O)}Z"/>${R.X.map(p=>`<path class="rtk" d="M${pl(p)}"/><path class="rte" d="M${pl(p)}"/>`).join('')}</svg>`;
+}
+const K=Math.cos(38.74*Math.PI/180);
+const gp=a=>a.map(([lon,lat])=>`${(lon*K*1000).toFixed(1)} ${(-lat*1000).toFixed(1)}`).join('L');
+let BB=null;
+function mini(z){
+  if(!BB){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[lon,lat]of BG.flat()){const x=lon*K*1000,y=-lat*1000;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const p=(x1-x0)*.03;BB=[x0-p,y0-p,x1-x0+2*p,y1-y0+2*p]}
+  const loc=z.local?z.local.geo.map(a=>`<path class="hi2" d="M${gp(a)}"/>`).join(''):'';
+  return`<svg viewBox="${BB.join(' ')}" role="img" aria-label="Freguesia e percursos no mapa de Lisboa"><path class="bg" d="${BG.map(a=>'M'+gp(a)).join('')}"/><path class="fr" d="M${gp(z.ring)}Z"/>${loc}${z.best.geo.map(a=>`<path class="hik" d="M${gp(a)}"/><path class="hi" d="M${gp(a)}"/>`).join('')}</svg>`;
+}
+const where=v=>v>=.4?`passa ${pct(v)} do percurso dentro da freguesia`:v>0?`só ${pct(v)} do percurso fica dentro da freguesia`:'nunca entra na freguesia';
+function detail(id){
+  const z=M.find(z=>slug(z.name)===id)||M[0],b=z.best,l=z.local;
+  document.getElementById('det').innerHTML=`<h2>${esc(z.name)}: a gémea é a <span class="badge">${esc(b.line)}</span></h2>
+  <div class="det"><div class="plate">${plate(z.O,b,'draw')}<span class="tag">${esc(b.line)}, ${esc(b.dir)} · ${esc(b.long)}</span></div>
+  <div class="side">
+  <div class="facts"><div><b>${pct(b.score)}</b><span>afastamento médio do limite (menos é melhor)</span></div><div><b>${num(b.km)} km</b><span>de percurso</span></div><div><b>${num(Math.round(z.area))} ha</b><span>área da freguesia</span></div><div><b>${b.inside>=.4?'Sim':'Não'}</b><span>a gémea ${where(b.inside)}</span></div></div>
+  <div class="pair"><div>${l?`<h3>A da casa: <span class="badge">${esc(l.line)}</span></h3><div class="plate">${plate(z.O,l)}</div><p>${esc(l.dir)} · ${esc(l.long)} · afastamento ${pct(l.score)}</p>`:'<h3>Nenhuma carreira da casa</h3><p>Nenhum percurso faz 40% do trajeto dentro desta freguesia.</p>'}</div>
+  <div><h3>Onde ficam</h3><div class="mini" style="padding:6px">${mini(z)}</div><p>Freguesia sombreada; gémea a amarelo; da casa tracejada.</p></div></div>
+  </div></div>`;
+  grid(slug(z.name));
+}
+function grid(cur){document.getElementById('grid').innerHTML=M.map(z=>`<button class="card" data-id="${slug(z.name)}" aria-pressed="${slug(z.name)===cur}">${plate(z.O,z.best)}<div><h3>${esc(z.name)}</h3><small><span class="badge">${esc(z.best.line)}</span></small></div></button>`).join('')}
+function go(id){if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);detail(id);document.getElementById('detalhe').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)go(t.dataset.id)});
+addEventListener('hashchange',()=>detail(location.hash.slice(1)));
+fetch('freg.json').then(r=>r.json()).then(d=>{M=d.m.sort((a,b)=>a.name.localeCompare(b.name,'pt'));BG=d.bg;detail((location.hash||'#arroios').slice(1))}).catch(()=>{document.getElementById('det').textContent='Não foi possível carregar os dados.'});
+}
+</script></body></html>
