@@ -1,6 +1,7 @@
 {
   "name": "carris-mapas",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
   // Troca mapas.loungeapex.pt pelo endereço que queres (a zona tem de estar nesta conta Cloudflare).
   // O "custom_domain": true cria o registo DNS e o certificado automaticamente.
