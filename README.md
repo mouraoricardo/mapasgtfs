@@ -1,7 +1,7 @@
 # Mapas de autocarro
 
 Formas escondidas nos percursos da Carris, encontradas a partir do GTFS.
-Quatro minisites estáticos publicados num Worker da Cloudflare em **https://mapas.loungeapex.pt** (também em https://carris-mapas.bebeaguajabot.workers.dev).
+Quatro minisites estáticos publicados num Worker da Cloudflare em **https://mapas.loungeapex.pt**.
 
 | Minisite | Caminho | O que mostra |
 |---|---|---|
@@ -61,7 +61,7 @@ Comum a todos: cada carreira só pode ser usada uma vez por minisite (atribuiç�
 
 ```
 carris-mapas/
-├── wrangler.jsonc          # Worker com static assets + mapas.loungeapex.pt + workers.dev
+├── wrangler.jsonc          # Worker com static assets em mapas.loungeapex.pt
 └── public/                 # o que é publicado
     ├── index.html          # página de entrada
     ├── zodiaco/index.html  # dados embutidos no HTML
